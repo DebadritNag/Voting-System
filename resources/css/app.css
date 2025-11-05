@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Mode Configuration */
+@layer base {
+    html {
+        color-scheme: light;
+        @apply bg-white text-gray-900;
+    }
+
+    html.dark {
+        color-scheme: dark;
+        @apply bg-gray-900 text-gray-100;
+    }
+
+    /* Light mode backgrounds */
+    body {
+        @apply bg-white dark:bg-gray-900 transition-colors duration-200;
+    }
+
+    /* Light mode text */
+    p, span, div {
+        @apply text-gray-700 dark:text-gray-300;
+    }
+}
+
+/* Select dropdown styling for dark mode */
+@layer components {
+    select {
+        @apply transition-colors duration-200;
+    }
+
+    select:focus {
+        @apply outline-none ring-2 ring-blue-500 ring-offset-0;
+    }
+
+    select.dark\:bg-gray-700 {
+        @apply dark:bg-gray-700;
+    }
+
+    /* Enhanced scrollbar */
+    ::-webkit-scrollbar {
+        @apply w-2;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-gray-100 dark:bg-gray-800;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-400 dark:bg-gray-600 rounded-lg hover:bg-gray-500 dark:hover:bg-gray-700;
+    }
+
+    /* Button animations */
+    button, a {
+        @apply transition-all duration-300 ease-out;
+    }
+
+    /* Card hover effects */
+    .card-hover {
+        @apply transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent;
+    }
+
+    /* Light mode card styling */
+    .light-card {
+        @apply bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700;
+    }
+
+    /* Light mode text colors */
+    .light-text {
+        @apply text-gray-700 dark:text-gray-300;
+    }
+
+    .light-text-secondary {
+        @apply text-gray-600 dark:text-gray-400;
+    }
+}
